@@ -19,4 +19,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "Whisker25cm"
 include(":app")
+include(":core")
 

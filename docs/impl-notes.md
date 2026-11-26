@@ -37,3 +37,61 @@
 - 地面边使用 §4.2 的高度简化，尚不判断椅子挡住地面起跳区或落地区的情形。
 - P04 接入时须替换 `tools/showroom.mjs` 的对称高差、中心点距离和无向拓扑。当前应用仍使用原有样板间逻辑。
 - 完整工程配置时 Gradle 提示 `The Kotlin Gradle plugin was loaded multiple times in different subprojects`。两个模块按本轮约束分别声明 2.0.0；如后续允许调整根工程，可集中声明插件版本。此次 JVM 验收成功，未构建 APK。
+
+## P02 · M1 实现交接
+
+### 1. 规格取舍与偏离
+
+- 维度一按 P02 §七.7 合并可用面和阈值的证据，地面面积缺失仍返回 E4；METRICS §4.3 伪代码末行仍是 E1。同时补了上次交接要求的虚拟地面守卫和回归测试。
+- 食、水、砂均未标注时返回 null/E4。砂盆数等于猫数只给建议；少于猫数按实际扣分封顶 8。藏身点按点扣逃逸分，单出口分区另按区计一次。
+- 同类资源有多个时，MoveResource 可传可选的原坐标 from，匹配唯一源点；找不到或不能唯一匹配时拒绝应用。applyPrescription 先检查位置和门状态。AddPlatform 在平面检查投影是否接触既有可站面；AddRefuge 校验目标分区和位置。
+- 柜门用闭合方向到开启方向之间的短弧；依据为二维障碍轮廓。E4 窗输出观察任务，以 Issue.evidence 与安全警告区分，两者 deduction 均为 null。
+- 感知负荷按 §8 的可执行规则计算噪声；证据取噪声源、资源点与默认半径中最低一级。强光覆盖区、通风状态未在 v1.7 定义可计算输入，省略号中的其他感知扣分未实现。
+
+### 2. 数值与验收
+
+- T-06：25㎡ 需两个藏身点。储藏间一个合格藏身点、一个可通行门，20−2−3−4=11。
+- T-13：半径 450，20 mm 采样。擦边首碰相对铰链 (170,408)，atan2(408,170)=67.38°；挡门首碰 (440,50)，atan2(50,440)=6.48°；外侧踏板最近点距铰链 500 mm，开足 90°。
+- 使用 JDK 21、Gradle 8.10.2 和本机缓存执行 `.\gradlew.bat :core:test --offline --console=plain`。P01 基线已有 23 项；只扩模型后重跑通过。最终 JUnit XML 为 58 项（新增 35），失败、错误、跳过均为 0。git status --short app/ 输出为空。原始报错：无。以下为末 30 行（本次总输出不足 30 行）。
+
+```text
+The Kotlin Gradle plugin was loaded multiple times in different subprojects, which is not supported and may break the build.
+This might happen in subprojects that apply the Kotlin plugins with the Gradle 'plugins { ... }' DSL if they specify explicit versions, even if the versions are equal.
+Please add the Kotlin plugin to the common parent project or the root project, then remove the versions in the subprojects.
+If the parent project does not need the plugin, add 'apply false' to the plugin line.
+See: https://docs.gradle.org/current/userguide/plugins.html#sec:subprojects_plugins_dsl
+The Kotlin plugin was loaded in the following projects: ':app', ':core'
+> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:processResources NO-SOURCE
+> Task :core:processTestResources NO-SOURCE
+> Task :core:compileKotlin
+> Task :core:compileJava NO-SOURCE
+> Task :core:classes UP-TO-DATE
+> Task :core:compileTestKotlin
+> Task :core:compileTestJava NO-SOURCE
+> Task :core:testClasses UP-TO-DATE
+> Task :core:test
+
+BUILD SUCCESSFUL in 2s
+3 actionable tasks: 3 executed
+```
+
+### 3. 测试构造器与文件树
+
+所有坐标和尺寸单位均为 mm。storeRoom 区域从 (0,0) 到 (1800,2000)，门心 (900,0)、宽 800；refuge 在 (600,600)，有顶、两侧围合、遮挡 0.5，openCorner 只取消顶。windowOpenable 的窗段 (0,0) 至 (900,0)，台高 1050。wardrobeDoor 铰链 (2000,600)，门宽 450，方位 0° 至 90°。modelWithStepAt 按中心构造 600×300、高 400 的踏板；modelWithoutObstacles 为空房。resource 接收类型、坐标、房间，证据 E1。oneCabinet 追加可空净空参数。处方测试两个区域各 2000×2000，共用门心 (2000,1000)、宽 700。
+
+```text
+core/src/main/kotlin/com/whisker25cm/core/
+  model/     Model.kt, Params.kt
+  geom/      Polygon.kt, Sampling.kt
+  metrics/   DimensionResult.kt, Vertical.kt, Resources.kt, Refuge.kt, Sensory.kt
+  report/    Door.kt, Safety.kt, Prescriptions.kt
+core/src/test/kotlin/com/whisker25cm/core/
+  Fixtures.kt, SamplingTest.kt, ResourcesTest.kt, RefugeTest.kt, SensoryTest.kt
+  ClearanceTest.kt, DoorTest.kt, SafetyTest.kt, PrescriptionTest.kt
+docs/impl-notes.md
+```
+
+### 4. 本轮边界
+
+M2 的栅格、隔墙退路、T-15、总分和评级待下一轮。柜门测试只验证平面侵入；窗墙真实净空与竖向家具碰撞尚未验收。此次运行没有加载 SVG、构建 APK 或测量真实住宅。

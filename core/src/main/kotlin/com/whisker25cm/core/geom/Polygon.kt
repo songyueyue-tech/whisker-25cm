@@ -56,3 +56,9 @@ fun polygonDistance(a: List<Vec2>, b: List<Vec2>): Double {
     }
     return shortest
 }
+
+fun distanceToPolyline(p: Vec2, line: List<Vec2>): Double = when (line.size) {
+    0 -> Double.POSITIVE_INFINITY
+    1 -> distance(p, line.first())
+    else -> (1 until line.size).minOf { distanceToSegment(p, line[it - 1], line[it]) }
+}

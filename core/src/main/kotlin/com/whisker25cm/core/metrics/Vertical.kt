@@ -18,7 +18,8 @@ data class VerticalResult(
     val unsafePlatformIds: List<String>,
     val unverifiedClearanceIds: List<String>,
     val evidence: Evidence,
-    val performanceWarning: Boolean
+    val performanceWarning: Boolean,
+    val clearanceBlockedIds: List<String> = emptyList()
 )
 
 fun round1(score: Double) = (score * 10).roundToLong() / 10.0
@@ -58,6 +59,7 @@ private fun footprintKey(points: List<Vec2>): List<Vec2> {
 }
 
 fun computeVertical(model: RoomModel, params: JumpParams): VerticalResult {
+    require(model.platforms.none { it.id == "ground" }) { "Ground is a virtual node" }
     val usable = model.platforms.filter {
         it.walkable && it.safe && it.evidence != Evidence.E4_UNKNOWN &&
             (it.clearanceMm == null || it.clearanceMm >= params.minClearanceMm)
@@ -105,9 +107,12 @@ fun computeVertical(model: RoomModel, params: JumpParams): VerticalResult {
     if (total > 0 && ratio < 0.2) score -= 3
     if (usable.firstOrNull { it.note == "window_sill" }?.let { it.id !in ids } == true) score -= 3
     if (unsafe.isNotEmpty()) score -= 4
+    val blocked = model.platforms.filter { it.clearanceMm != null && it.clearanceMm < params.minClearanceMm }
+    score -= minOf(4.0, blocked.size * 2.0)
     return VerticalResult(score.coerceIn(0.0, 25.0), raw, total, reachable, ratio, cohesion,
         coverage, ids, high, unsafe,
         model.platforms.filter { it.walkable && it.safe && it.clearanceMm == null }.map { it.id },
-        if (model.floorAreaMm2 > 0) Evidence.E1_MEASURED else Evidence.E4_UNKNOWN,
-        model.platforms.size > 60)
+        if (model.floorAreaMm2 > 0) combine(params.evidence, *usable.map { it.evidence }.toTypedArray())
+        else Evidence.E4_UNKNOWN,
+        model.platforms.size > 60, blocked.map { it.id })
 }

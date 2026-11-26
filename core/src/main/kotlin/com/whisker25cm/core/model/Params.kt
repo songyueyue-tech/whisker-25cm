@@ -13,7 +13,9 @@ data class JumpParams(
     val noiseRadiusMm: Double = 2000.0,
     val refugeDensityMm2: Double = 20_000_000.0,  // mm²，即 20㎡
     val minClearanceMm: Double = 250.0,           // 落点最小净空，见 §4.6
-    val evidence: Evidence = Evidence.E3_DEFAULT  // 阈值本身的证据等级，见 §9.1
+    val evidence: Evidence = Evidence.E3_DEFAULT,
+    val refugeEscapeMm: Double = 1500.0,
+    val exposedWeight: Double = 2.0
 )
 
 val ADULT_PARAMS = JumpParams(900.0, 1800.0, 1500.0, 600.0, 1000.0)

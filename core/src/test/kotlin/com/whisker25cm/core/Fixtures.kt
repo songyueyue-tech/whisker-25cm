@@ -43,3 +43,20 @@ internal fun modelWithStepAt(center: Vec2) = room() + Platform("step_1",
     rectangle(center.x-300.0,center.z-150.0,600.0,300.0),400.0)
 internal fun resource(type: ResourceType, x: Double, z: Double, zone: String = "living") =
     ResourcePoint(type, Vec2(x,z), zone, Evidence.E1_MEASURED)
+
+internal fun walledRooms(): RoomModel {
+    val door = Door(Vec2(3900.0,2000.0),400.0)
+    val zones = listOf(Zone("lower",rectangle(0.0,0.0,4000.0,2000.0),listOf(door)),
+        Zone("upper",rectangle(0.0,2000.0,4000.0,2000.0),listOf(door)))
+    return room().copy(zones=zones, floorAreaMm2=16_000_000.0)
+}
+
+internal fun mWithHotPath(wall: Boolean = false): RoomModel {
+    val open = Zone("open",rectangle(0.0,0.0,4000.0,4000.0),emptyList())
+    val model = if (wall) walledRooms() else room().copy(zones=listOf(open),floorAreaMm2=16_000_000.0)
+    val flow = HumanFlow("entry",listOf(Vec2(0.0,1000.0),Vec2(2000.0,1000.0)),1000.0,6.0,Evidence.E2_OBSERVED)
+    return model.copy(humanFlows=listOf(flow))
+}
+
+internal fun straightPath(lengthMm: Double) = com.whisker25cm.core.geom.sampleSegment(
+    Vec2(0.0,1000.0), Vec2(lengthMm,1000.0), 200.0)

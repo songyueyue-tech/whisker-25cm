@@ -95,3 +95,81 @@ docs/impl-notes.md
 ### 4. 本轮边界
 
 M2 的栅格、隔墙退路、T-15、总分和评级待下一轮。柜门测试只验证平面侵入；窗墙真实净空与竖向家具碰撞尚未验收。此次运行没有加载 SVG、构建 APK 或测量真实住宅。
+
+## P02-M2 实现与验收（2026-11-29）
+
+### 1. 第 0 步与范围
+
+改算法前先运行 `gradlew.bat :app:assembleDebug --console=plain`。首次 4 秒失败；确认本机平台 android-35 后写入 Git 忽略的 local.properties，指向 C:/Users/Administrator/AppData/Local/Android/Sdk。重试时 Gradle 安装了 SDK Build-Tools 35.0.0，通过依赖检查，随后 Kotlin 编译失败。无本次 APK，app/ 源码和依赖均未修改。两个失败的原始诊断：
+
+```text
+Could not determine the dependencies of task ':app:compileDebugJavaWithJavac'.
+> SDK location not found. Define a valid SDK location with an ANDROID_HOME environment variable or by setting the sdk.dir path in your project's local properties file at 'C:\work\whisker-25cm\project\local.properties'.
+BUILD FAILED in 4s
+
+> Task :app:compileDebugKotlin FAILED
+e: file:///C:/work/whisker-25cm/project/app/src/main/java/com/whisker25cm/app/WhiskerApplication.kt:78:27 Argument type mismatch: actual type is 'com.pico.spatial.ui.foundation.dsl.Placement?', but 'com.pico.spatial.ui.foundation.dsl.Placement' was expected.
+Execution failed for task ':app:compileDebugKotlin'.
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+   > Compilation error. See log for more details
+BUILD FAILED in 1m 25s
+28 actionable tasks: 28 executed
+```
+
+### 2. 数值、偏离与待决事项
+
+- 以本轮提示词 §5.1 的 z=1000、每段 200 mm 为测试基准；METRICS §10 的旧示例仍写 z=300、每段 50 mm。无遮挡布局和隔墙布局均取 4000×4000，使所有藏身点在房内。
+- T-15 例 1 的藏身点 (1000,2200) 到热区中心 (1000,1000) 距离 1200 mm。逐段验证的十个中点横坐标为 100,300,…,1900。按四邻域，最短路长为 1200+|x−1000| mm。仅 700、900、1100、1300 四段满足预算 1500；另六段各计双倍。未加权热区占比 0.5，加权占比 (800+2400)/4000=0.8，得 3.999999999999999。保留原断言 10.0。若希望该例覆盖「每一段都有退路」，建议将该例的藏身点改至 (1000,1500)，实测前需由规格侧确认；或保留现有几何，确认期望 4.0。
+- 例 5 的远门绕行不能提供预算内退路，十段均双倍，加权占比 1.0，得 0.0。例 2/3/4 也均为 0。8×8 m 房间在 50 mm 格下为 160×160=25,600 格。
+- 缺维度三且其余满分时，total 和 grade 为 null，missing 为 [藏身与逃逸]，只显示 80/80。附加资源扣分按 §7.2 伪代码遍历全部资源；闭门按不可通行处理。合格资源读数使用 0.0，建议仍为 null。
+
+### 3. 文件树与构造器
+
+```text
+core/src/main/kotlin/com/whisker25cm/core/
+  geom/Grid.kt
+  metrics/Conflict.kt, Resources.kt
+  report/Total.kt
+core/src/test/kotlin/com/whisker25cm/core/
+  Fixtures.kt, GridTest.kt, ConflictTest.kt, TotalTest.kt, ResourcesTest.kt
+docs/impl-notes.md
+```
+
+straightPath 从 (0,1000) 至 (4000,1000)。mWithHotPath 的人流止于 x=2000，宽 1000，频次 6。walledRooms 在 z=2000 共边，门心 (3900,2000)，宽 400。本轮使用合成路径，未实施 A*。
+
+### 4. 测试与原始报错
+
+栅格阶段 73 项通过。冲突阶段 78 项中仅例 1 失败。独立聚合 4 项通过。最终全量 82 项中 81 项通过；原有 70 项全部通过。以下为最终输出末 30 行：
+
+```text
+See: https://docs.gradle.org/current/userguide/plugins.html#sec:subprojects_plugins_dsl
+The Kotlin plugin was loaded in the following projects: ':app', ':core'
+> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:processResources NO-SOURCE
+> Task :core:processTestResources NO-SOURCE
+> Task :core:compileKotlin
+> Task :core:compileJava NO-SOURCE
+> Task :core:classes UP-TO-DATE
+> Task :core:compileTestKotlin
+> Task :core:compileTestJava NO-SOURCE
+> Task :core:testClasses UP-TO-DATE
+
+> Task :core:test FAILED
+
+ConflictTest > nearby FAILED
+    java.lang.AssertionError at ConflictTest.kt:16
+
+82 tests completed, 1 failed
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':core:test'.
+> There were failing tests. See the report at: file:///C:/work/whisker-25cm/project/core/build/reports/tests/test/index.html
+
+* Try:
+> Run with --scan to get full insights.
+
+BUILD FAILED in 2s
+3 actionable tasks: 3 executed
+```

@@ -10,7 +10,7 @@ class ResourcesTest {
         val r = computeResources(base.copy(resources = listOf(food, distant, litter)), ADULT_PARAMS)
         val issue = r.issues.single { it.text.startsWith("食砂距离") }
         assertTrue("2010" in issue.text && "1500" in issue.text)
-        assertNull(issue.deduction)
+        assertEquals(0.0, issue.deduction)
         assertEquals(Evidence.E3_DEFAULT, r.evidence)
         assertEquals(14.0, r.score.unwrap())
     }

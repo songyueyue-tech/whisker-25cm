@@ -26,7 +26,7 @@ fun computeResources(model: RoomModel, params: JumpParams): DimensionResult {
     fun checkGap(others: List<ResourcePoint>, limit: Double, deduction: Double, label: String) {
         val (from, to, gap) = nearestPair(foods, others) ?: return
         issues += Issue("${label}距离 ${gap.roundToLong()} mm，建议 ≥ ${limit.roundToLong()} mm",
-            deduction.takeIf { gap < limit }, combine(params.evidence, from.evidence, to.evidence))
+            if (gap < limit) deduction else 0.0, combine(params.evidence, from.evidence, to.evidence))
     }
     checkGap(litter, params.foodLitterMinMm, 4.0, "食砂")
     checkGap(water, params.foodWaterMinMm, 3.0, "食水")

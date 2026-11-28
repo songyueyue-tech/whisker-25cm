@@ -1,13 +1,21 @@
 package com.whisker25cm.core.report
 
 import com.whisker25cm.core.geom.contains
-import com.whisker25cm.core.geom.polygonDistance
+import com.whisker25cm.core.geom.interiorsOverlap
 import com.whisker25cm.core.model.*
 
-private fun RoomModel.sourceFor(p: Prescription.MoveResource): ResourcePoint =
-    resources.single { it.type == p.type && (p.from == null || it.pos == p.from) }
+private fun RoomModel.matchingSources(p: Prescription.MoveResource) =
+    resources.filter { it.type == p.type && (p.from == null || it.pos == p.from) }
 
 fun validatePrescription(model: RoomModel, p: Prescription): List<PrescriptionBlocker> = buildList {
+    val source = if (p is Prescription.MoveResource) {
+        val matches = model.matchingSources(p)
+        matches.singleOrNull() ?: run {
+            add(if (matches.isEmpty()) PrescriptionBlocker.SourceNotFound(p.type)
+                else PrescriptionBlocker.SourceAmbiguous(p.type, matches.size))
+            return@buildList
+        }
+    } else null
     val points = when (p) {
         is Prescription.MoveResource -> listOf(p.to)
         is Prescription.AddRefuge -> listOf(p.refuge.pos)
@@ -23,11 +31,11 @@ fun validatePrescription(model: RoomModel, p: Prescription): List<PrescriptionBl
         add(PrescriptionBlocker.OutOfRoom)
     for (existing in model.platforms.filter { it.walkable }) {
         val overlaps = if (p is Prescription.AddPlatform)
-            polygonDistance(existing.footprint, p.platform.footprint) == 0.0
+            interiorsOverlap(existing.footprint, p.platform.footprint)
         else contains(existing.footprint, points.single())
         if (overlaps) add(PrescriptionBlocker.OverlapsPlatform(existing.id))
     }
-    if (p is Prescription.MoveResource && model.sourceFor(p).zoneId != targetId) {
+    if (source != null && source.zoneId != targetId) {
         val zone = zones.singleOrNull()
         if (zone != null && points.all { contains(zone.polygon, it) } &&
             zone.doors.none { it.normallyOpen && it.widthMm >= 200.0 })
@@ -39,7 +47,7 @@ fun applyPrescription(model: RoomModel, p: Prescription): RoomModel {
     require(validatePrescription(model, p).isEmpty()) { "处方未通过位置或门状态校验" }
     return when (p) {
         is Prescription.MoveResource -> {
-            val source = model.sourceFor(p)
+            val source = requireNotNull(model.matchingSources(p).singleOrNull())
             model.copy(resources = model.resources.map {
                 if (it === source) it.copy(pos = p.to, zoneId = p.toZoneId) else it
             })

@@ -101,13 +101,13 @@ fun computeVertical(model: RoomModel, params: JumpParams): VerticalResult {
         0.35 * minOf(coverage / params.coverTargetRatio, 1.0))
     val ids = trip.mapTo(mutableSetOf()) { usable[it].id }
     val high = usable.filter { it.yMm > 1200 && it.id !in ids }.map { it.id }
-    val unsafe = model.platforms.filter { !it.safe }.map { it.id }
+    val unsafe = model.platforms.filter { it.walkable && !it.safe }.map { it.id }
     var score = raw
     if (high.isNotEmpty()) score -= 4
     if (total > 0 && ratio < 0.2) score -= 3
     if (usable.firstOrNull { it.note == "window_sill" }?.let { it.id !in ids } == true) score -= 3
     if (unsafe.isNotEmpty()) score -= 4
-    val blocked = model.platforms.filter { it.clearanceMm != null && it.clearanceMm < params.minClearanceMm }
+    val blocked = model.platforms.filter { it.walkable && it.clearanceMm != null && it.clearanceMm < params.minClearanceMm }
     score -= minOf(4.0, blocked.size * 2.0)
     return VerticalResult(score.coerceIn(0.0, 25.0), raw, total, reachable, ratio, cohesion,
         coverage, ids, high, unsafe,

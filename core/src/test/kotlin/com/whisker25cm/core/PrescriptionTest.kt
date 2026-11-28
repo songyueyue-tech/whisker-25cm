@@ -5,6 +5,32 @@ import com.whisker25cm.core.model.*
 import kotlin.test.*
 
 class PrescriptionTest {
+    private fun placeStep(x: Double): List<PrescriptionBlocker> {
+        val sofa = Platform("sofa", rectangle(2000.0, 0.0, 800.0, 1800.0), 420.0)
+        val step = Platform("step", rectangle(x, 300.0, 500.0, 300.0), 750.0)
+        return validatePrescription(m + sofa, Prescription.AddPlatform(step))
+    }
+
+    @Test fun stepTouchingSofaIsAllowed() { assertTrue(placeStep(2800.0).isEmpty()) }
+
+    @Test fun stepOverlappingSofaIsBlocked() {
+        assertEquals(listOf(PrescriptionBlocker.OverlapsPlatform("sofa")), placeStep(2600.0))
+    }
+
+    @Test fun staleSourceTakesPrecedenceOverInvalidDestination() {
+        val stale = p.copy(from = Vec2(5.0, 5.0), to = Vec2(-5.0, -5.0))
+        assertEquals(listOf(PrescriptionBlocker.SourceNotFound(p.type)), validatePrescription(m, stale))
+        assertFailsWith<IllegalArgumentException> { applyPrescription(m, stale) }
+    }
+
+    @Test fun twoFoodBowlsRequireSelection() {
+        val bowls = listOf(resource(ResourceType.FOOD, 100.0, 100.0), resource(ResourceType.FOOD, 200.0, 100.0))
+        val model = m.copy(resources = bowls)
+        val move = p.copy(type = ResourceType.FOOD)
+        assertEquals(listOf(PrescriptionBlocker.SourceAmbiguous(move.type, 2)), validatePrescription(model, move))
+        assertFailsWith<IllegalArgumentException> { applyPrescription(model, move) }
+    }
+
     private val bathDoor = Door(Vec2(2000.0,1000.0),700.0)
     private val bath = Zone("bath", rectangle(2000.0,0.0,2000.0,2000.0),listOf(bathDoor))
     private val living = Zone("living",rectangle(0.0,0.0,2000.0,2000.0),listOf(bathDoor))

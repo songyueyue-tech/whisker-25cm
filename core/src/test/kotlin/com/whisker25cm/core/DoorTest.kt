@@ -5,6 +5,29 @@ import com.whisker25cm.core.model.*
 import kotlin.test.*
 
 class DoorTest {
+    private val crossing = wardrobeDoor().copy(closedDirDeg = 350.0, openDirDeg = 80.0)
+
+    @Test fun crossingZeroWithoutObstacles() {
+        val r = doorOpening(crossing, modelWithoutObstacles())
+        assertEquals(90.0, r.clearOpeningDeg, 1e-6)
+        assertEquals(DoorStatus.FULL, r.status)
+    }
+
+    @Test fun crossingZeroHitsNestAtThirtyDegrees() {
+        val nest = resource(ResourceType.REST, 2281.9, 702.6)
+        val r = doorOpening(crossing, room().copy(resources = listOf(nest)))
+        assertEquals(30.0, r.clearOpeningDeg, 0.5)
+        assertEquals(DoorStatus.BLOCKED, r.status)
+    }
+
+    @Test fun contactAfterFullOpeningKeepsEvidenceButClearsBlockerId() {
+        val door = wardrobeDoor().copy(openDirDeg = 120.0)
+        val nest = resource(ResourceType.REST, 2000.0, 900.0).copy(evidence = Evidence.E4_UNKNOWN)
+        val r = doorOpening(door, room().copy(resources = listOf(nest)))
+        assertEquals(DoorStatus.FULL, r.status)
+        assertNull(r.blockerId)
+        assertEquals(Evidence.E4_UNKNOWN, r.evidence)
+    }
     private fun withStep(x: Double, z: Double) = doorOpening(wardrobeDoor(), modelWithStepAt(Vec2(x,z)))
     @Test fun full() {
         val r = doorOpening(wardrobeDoor(),modelWithoutObstacles())

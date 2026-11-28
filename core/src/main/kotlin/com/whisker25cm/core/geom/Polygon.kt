@@ -29,6 +29,37 @@ fun contains(poly: List<Vec2>, p: Vec2): Boolean {
     return inside
 }
 
+// Between consecutive vertex x coordinates a vertical cut through a simple polygon
+// consists of alternating entry/exit pairs. Boundary-only contact has zero width.
+private fun crossingsAt(poly: List<Vec2>, x: Double): List<Double> =
+    poly.indices.mapNotNull { i ->
+        val a = poly[i]
+        val b = poly[(i + 1) % poly.size]
+        if ((a.x > x) == (b.x > x)) null else a.z + (x - a.x) * (b.z - a.z) / (b.x - a.x)
+    }.sorted()
+
+fun interiorsOverlap(a: List<Vec2>, b: List<Vec2>): Boolean {
+    if (a.size < 3 || b.size < 3) return false
+    // Crossing edges can form an intersection narrower than any vertex-to-vertex slab.
+    for (i in a.indices) for (j in b.indices) {
+        val start = a[i]
+        val end = a[(i + 1) % a.size]
+        val other = b[j]
+        val next = b[(j + 1) % b.size]
+        if (cross(start, end, other) * cross(start, end, next) < 0.0 &&
+            cross(other, next, start) * cross(other, next, end) < 0.0) return true
+    }
+    val cuts = (a + b).map { it.x }.distinct().sorted()
+    return cuts.zipWithNext().any { (left, right) ->
+        val x = (left + right) / 2
+        val first = crossingsAt(a, x)
+        val second = crossingsAt(b, x)
+        first.indices.step(2).any { i -> second.indices.step(2).any { j ->
+            maxOf(first[i], second[j]) < minOf(first[i + 1], second[j + 1])
+        } }
+    }
+}
+
 private fun distanceToSegment(p: Vec2, a: Vec2, b: Vec2): Double {
     val dx = b.x - a.x
     val dz = b.z - a.z

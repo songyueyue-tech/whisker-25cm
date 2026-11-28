@@ -5,6 +5,15 @@ import com.whisker25cm.core.model.*
 import kotlin.test.*
 
 class ResourcesTest {
+    @Test fun nearestMeasuredDistanceAndThresholdAppearEvenWhenSufficient() {
+        val distant = resource(ResourceType.LITTER, 5000.0, 5000.0)
+        val r = computeResources(base.copy(resources = listOf(food, distant, litter)), ADULT_PARAMS)
+        val issue = r.issues.single { it.text.startsWith("食砂距离") }
+        assertTrue("2010" in issue.text && "1500" in issue.text)
+        assertNull(issue.deduction)
+        assertEquals(Evidence.E3_DEFAULT, r.evidence)
+        assertEquals(14.0, r.score.unwrap())
+    }
     private val food = resource(ResourceType.FOOD, 1000.0, 1000.0)
     private val litter = resource(ResourceType.LITTER, 1200.0, 3000.0)
     private val base = room().copy(resources = listOf(food, litter))

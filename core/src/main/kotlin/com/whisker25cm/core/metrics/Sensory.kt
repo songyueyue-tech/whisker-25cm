@@ -10,9 +10,9 @@ fun computeSensory(model: RoomModel, params: JumpParams): DimensionResult {
         val source = noise.firstOrNull { distance(it.pos, point.pos) < params.noiseRadiusMm }
             ?: return@mapNotNull null
         Issue("${source.label} 距 ${point.type} 过近", if (point.type == ResourceType.REST) 3.0 else 1.5,
-            combine(source.evidence, point.evidence, Evidence.E3_DEFAULT))
+            combine(source.evidence, point.evidence, params.evidence))
     }
-    val evidence = combine(Evidence.E3_DEFAULT, *noise.map { it.evidence }.toTypedArray(),
+    val evidence = combine(params.evidence, *noise.map { it.evidence }.toTypedArray(),
         *model.resources.map { it.evidence }.toTypedArray())
     return DimensionResult(15.0 - minOf(6.0, issues.sumOf { it.deduction ?: 0.0 }), evidence, issues)
 }

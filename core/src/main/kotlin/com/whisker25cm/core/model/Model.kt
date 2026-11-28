@@ -59,6 +59,8 @@ sealed interface Prescription {
 }
 
 sealed interface PrescriptionBlocker {
+    data class SourceNotFound(val type: ResourceType) : PrescriptionBlocker
+    data class SourceAmbiguous(val type: ResourceType, val count: Int) : PrescriptionBlocker
     /** 目标分区没有任何常开门洞 —— 处方等于没说 */
     data class ClosedDoor(val zoneId: String) : PrescriptionBlocker {
         val alternatives: List<String> get() = listOf("保持这扇门常开", "在门上开一个猫门")
@@ -127,7 +129,8 @@ data class Refuge(
     val zoneId: String,
     val hasCeiling: Boolean,
     val enclosedSides: Int,       // 0..3
-    val sightOcclusion: Double    // 0..1
+    val sightOcclusion: Double,   // 0..1
+    val evidence: Evidence = Evidence.E2_OBSERVED
 )
 
 enum class SwingSide { LEFT, RIGHT, UP_OVER }

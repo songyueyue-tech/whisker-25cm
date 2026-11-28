@@ -5,6 +5,12 @@ import com.whisker25cm.core.model.*
 import kotlin.test.*
 
 class RefugeTest {
+    @Test fun unknownShelterEvidenceStillAllowsScoring() {
+        val m = storeRoom().copy(refuges = listOf(refuge().copy(evidence = Evidence.E4_UNKNOWN)))
+        val result = computeRefuge(m, ADULT_PARAMS)
+        assertEquals(Evidence.E4_UNKNOWN, result.evidence)
+        assertEquals(11.0, result.score.unwrap())
+    }
     @Test fun oneSmallStoreRoom() { assertEquals(11.0, computeRefuge(storeRoom(), ADULT_PARAMS).score.unwrap()) }
     @Test fun uncheckedInventory() {
         val r = computeRefuge(room(), ADULT_PARAMS)

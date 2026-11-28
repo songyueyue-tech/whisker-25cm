@@ -40,6 +40,6 @@ fun doorOpening(door: CabinetDoor, model: RoomModel, p: DoorParams = DoorParams(
         opening >= p.usableDeg -> DoorStatus.TIGHT
         else -> DoorStatus.BLOCKED
     }
-    return DoorResult(opening, status, blocker, evidence,
-        if (evidence == Evidence.E4_UNKNOWN) "请核对柜门与障碍的位置" else null)
+    return DoorResult(opening, status, blocker.takeUnless { status == DoorStatus.FULL }, evidence,
+        if (blocker != null && evidence == Evidence.E4_UNKNOWN) "请核对柜门与障碍的位置" else null)
 }

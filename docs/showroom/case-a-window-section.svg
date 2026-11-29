@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1420" height="880" viewBox="0 0 1420 880">
+<rect width="1420" height="880" fill="#faf9f4"/>
+<defs>
+  <pattern id="hatch" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="0" y2="6" stroke="#2f2f2b" stroke-width="1.1"/>
+  </pattern>
+  <pattern id="walk" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="0" y2="7" stroke="#a5822a" stroke-width="0.9" opacity="0.55"/>
+  </pattern>
+  <pattern id="ghost" width="5" height="5" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="0" y2="5" stroke="#b9b9b1" stroke-width="0.8"/>
+  </pattern>
+  <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M0,0 L10,5 L0,10 z" fill="#256b4f"/>
+  </marker>
+  <marker id="arR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M0,0 L10,5 L0,10 z" fill="#a8342a"/>
+  </marker>
+</defs>
+<text x="170.00" y="108.00" fill="#1c1c19" font-size="13" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start" font-weight="700">① 窗墙立面  1:50</text>
+<text x="170.00" y="126.00" fill="#6a6a63" font-size="10" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">看 +z 方向（从房间看向窗墙）｜ mm</text>
+<rect x="170.00" y="434.00" width="437.00" height="266.00" fill="#f2f1ea" stroke="#2f2f2b" stroke-width="1.4"/>
+<rect x="307.75" y="481.50" width="161.50" height="118.75" fill="#eaf0f2" stroke="#1c1c19" stroke-width="1.2"/>
+<line x1="388.50" y1="600.25" x2="388.50" y2="481.50" stroke="#1c1c19" stroke-width="1" stroke-linecap="butt"/>
+<text x="388.50" y="536.88" fill="#6a6a63" font-size="9" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="middle">窗 1700×1250</text>
+<rect x="307.75" y="600.25" width="161.50" height="5.70" fill="#efe3bd" stroke="#a5822a" stroke-width="1.1"/>
+<rect x="469.25" y="543.25" width="114.00" height="156.75" fill="none" stroke="#1c1c19" stroke-width="1.3"/>
+<rect x="469.25" y="538.25" width="114.00" height="5.00" fill="#efe3bd" stroke="#a5822a" stroke-width="0.8"/>
+<rect x="455.00" y="660.10" width="152.00" height="39.90" fill="url(#ghost)" stroke="#b9b9b1" stroke-width="1.2" stroke-dasharray="5 3" opacity="0.85"/>
+<text x="447.00" y="654.10" fill="#6a6a63" font-size="9.5" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="end">沙发坐面 420（虚线＝在 z=1600 前方）</text>
+<line x1="170.00" y1="434.00" x2="607.00" y2="434.00" stroke="#6a6a63" stroke-width="0.8" stroke-dasharray="8 4" stroke-linecap="butt"/>
+<text x="601.00" y="449.00" fill="#6a6a63" font-size="9" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="end">层高 2800（E3）</text>
+<line x1="152.00" y1="700.00" x2="625.00" y2="700.00" stroke="#2f2f2b" stroke-width="2" stroke-linecap="butt"/>
+<line x1="170.00" y1="726.00" x2="307.75" y2="726.00" stroke="#6a6a63" stroke-width="0.8" stroke-linecap="butt"/><line x1="165.50" y1="730.50" x2="174.50" y2="721.50" stroke="#6a6a63" stroke-width="0.9" stroke-linecap="butt"/><line x1="303.25" y1="730.50" x2="312.25" y2="721.50" stroke="#6a6a63" stroke-width="0.9" stroke-linecap="butt"/><text x="238.88" y="721.00" fill="#6a6a63" font-size="10" font-family="'JetBrains Mono','Consolas',monospace" text-anchor="middle">1450</text>
+<line x1="307.75" y1="726.00" x2="469.25" y2="726.00" stroke="#6a6a63" stroke-width="0.8" stroke-linecap="butt"/><line x1="303.25" y1="730.50" x2="312.25" y2="721.50" stroke="#6a6a63" stroke-width="0.9" stroke-linecap="butt"/><line x1="464.75" y1="730.50" x2="473.75" y2="721.50" stroke="#6a6a63" stroke-width="0.9" stroke-linecap="butt"/><text x="388.50" y="721.00" fill="#6a6a63" font-size="10" font-family="'JetBrains Mono','Consolas',monospace" text-anchor="middle">1700</text>
+<line x1="469.25" y1="726.00" x2="583.25" y2="726.00" stroke="#6a6a63" stroke-width="0.8" stroke-linecap="butt"/><line x1="464.75" y1="730.50" x2="473.75" y2="721.50" stroke="#6a6a63" stroke-width="0.9" stroke-linecap="butt"/><line x1="578.75" y1="730.50" x2="587.75" y2="721.50" stroke="#6a6a63" stroke-width="0.9" stroke-linecap="butt"/><text x="526.25" y="721.00" fill="#6a6a63" font-size="10" font-family="'JetBrains Mono','Consolas',monospace" text-anchor="middle">1200</text>
+<line x1="583.25" y1="726.00" x2="607.00" y2="726.00" stroke="#6a6a63" stroke-width="0.8" stroke-linecap="butt"/><line x1="578.75" y1="730.50" x2="587.75" y2="721.50" stroke="#6a6a63" stroke-width="0.9" stroke-linecap="butt"/><line x1="602.50" y1="730.50" x2="611.50" y2="721.50" stroke="#6a6a63" stroke-width="0.9" stroke-linecap="butt"/><text x="595.13" y="721.00" fill="#6a6a63" font-size="10" font-family="'JetBrains Mono','Consolas',monospace" text-anchor="middle">250</text>
+<line x1="170.00" y1="750.00" x2="607.00" y2="750.00" stroke="#6a6a63" stroke-width="0.8" stroke-linecap="butt"/><line x1="165.50" y1="754.50" x2="174.50" y2="745.50" stroke="#6a6a63" stroke-width="0.9" stroke-linecap="butt"/><line x1="602.50" y1="754.50" x2="611.50" y2="745.50" stroke="#6a6a63" stroke-width="0.9" stroke-linecap="butt"/><text x="388.50" y="745.00" fill="#6a6a63" font-size="10" font-family="'JetBrains Mono','Consolas',monospace" text-anchor="middle">4600</text>
+<line x1="148.00" y1="700.00" x2="148.00" y2="600.25" stroke="#6a6a63" stroke-width="0.8" stroke-linecap="butt"/><line x1="143.50" y1="704.50" x2="152.50" y2="695.50" stroke="#6a6a63" stroke-width="0.9" stroke-linecap="butt"/><line x1="143.50" y1="604.75" x2="152.50" y2="595.75" stroke="#6a6a63" stroke-width="0.9" stroke-linecap="butt"/><text x="142.00" y="650.13" fill="#6a6a63" font-size="10" font-family="'JetBrains Mono','Consolas',monospace" text-anchor="middle" transform="rotate(-90 142.00 650.13)">1050</text>
+<line x1="148.00" y1="600.25" x2="148.00" y2="481.50" stroke="#6a6a63" stroke-width="0.8" stroke-linecap="butt"/><line x1="143.50" y1="604.75" x2="152.50" y2="595.75" stroke="#6a6a63" stroke-width="0.9" stroke-linecap="butt"/><line x1="143.50" y1="486.00" x2="152.50" y2="477.00" stroke="#6a6a63" stroke-width="0.9" stroke-linecap="butt"/><text x="142.00" y="540.88" fill="#6a6a63" font-size="10" font-family="'JetBrains Mono','Consolas',monospace" text-anchor="middle" transform="rotate(-90 142.00 540.88)">1250</text>
+<line x1="148.00" y1="481.50" x2="148.00" y2="434.00" stroke="#6a6a63" stroke-width="0.8" stroke-linecap="butt"/><line x1="143.50" y1="486.00" x2="152.50" y2="477.00" stroke="#6a6a63" stroke-width="0.9" stroke-linecap="butt"/><line x1="143.50" y1="438.50" x2="152.50" y2="429.50" stroke="#6a6a63" stroke-width="0.9" stroke-linecap="butt"/><text x="142.00" y="457.75" fill="#6a6a63" font-size="10" font-family="'JetBrains Mono','Consolas',monospace" text-anchor="middle" transform="rotate(-90 142.00 457.75)">500</text>
+<line x1="603.25" y1="700.00" x2="603.25" y2="543.25" stroke="#6a6a63" stroke-width="0.8" stroke-linecap="butt"/><line x1="598.75" y1="704.50" x2="607.75" y2="695.50" stroke="#6a6a63" stroke-width="0.9" stroke-linecap="butt"/><line x1="598.75" y1="547.75" x2="607.75" y2="538.75" stroke="#6a6a63" stroke-width="0.9" stroke-linecap="butt"/><text x="597.25" y="621.63" fill="#6a6a63" font-size="10" font-family="'JetBrains Mono','Consolas',monospace" text-anchor="middle" transform="rotate(-90 597.25 621.63)">1650</text>
+<line x1="472.25" y1="600.25" x2="472.25" y2="543.25" stroke="#a5822a" stroke-width="0.8" stroke-linecap="butt"/><line x1="467.75" y1="604.75" x2="476.75" y2="595.75" stroke="#a5822a" stroke-width="0.9" stroke-linecap="butt"/><line x1="467.75" y1="547.75" x2="476.75" y2="538.75" stroke="#a5822a" stroke-width="0.9" stroke-linecap="butt"/><text x="466.25" y="571.75" fill="#a5822a" font-size="10" font-family="'JetBrains Mono','Consolas',monospace" text-anchor="middle" transform="rotate(-90 466.25 571.75)">600</text>
+<line x1="469.25" y1="600.25" x2="509.25" y2="600.25" stroke="#a5822a" stroke-width="0.8" stroke-dasharray="4 3" stroke-linecap="butt"/>
+<line x1="469.25" y1="543.25" x2="509.25" y2="543.25" stroke="#a5822a" stroke-width="0.8" stroke-dasharray="4 3" stroke-linecap="butt"/>
+<text x="315.75" y="620.25" fill="#a8342a" font-size="10" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">窗台 1050 · 地面够不到</text>
+<text x="593.25" y="531.25" fill="#a8342a" font-size="10" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">柜顶 1650 · 被连带</text>
+<text x="593.25" y="545.25" fill="#a8342a" font-size="9" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">唯一通路是窗台</text>
+<text x="465.25" y="808.00" fill="#a5822a" font-size="9" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="middle">↔ 边缘相接 gap=0、高差 600：上得了窗台就上得了柜顶</text>
+<text x="820.00" y="108.00" fill="#1c1c19" font-size="13" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start" font-weight="700">② 剖面 A-A  1:20</text>
+<text x="820.00" y="126.00" fill="#6a6a63" font-size="10" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">切于 x=3050，看 +x 方向｜ z=0 为窗墙</text>
+<line x1="820" y1="96" x2="820" y2="150" stroke="#1c1c19" stroke-width="0"/>
+<rect x="793.00" y="316.00" width="27.00" height="384.00" fill="url(#hatch)" stroke="#2f2f2b" stroke-width="1"/>
+<rect x="793.00" y="700.00" width="459.00" height="10.00" fill="url(#hatch)" stroke="#2f2f2b" stroke-width="1"/>
+<rect x="793.00" y="558.25" width="27.00" height="141.75" fill="#faf9f4" stroke="none" stroke-width="1.2"/>
+<rect x="793.00" y="389.50" width="27.00" height="67.50" fill="#faf9f4" stroke="none" stroke-width="1.2"/>
+<rect x="793.00" y="558.25" width="27.00" height="168.75" fill="#eaf0f2" stroke="none" stroke-width="1.2" opacity="0.5"/>
+<line x1="793.00" y1="389.50" x2="820.00" y2="389.50" stroke="#2f2f2b" stroke-width="1.3" stroke-linecap="butt"/>
+<line x1="793.00" y1="558.25" x2="820.00" y2="558.25" stroke="#2f2f2b" stroke-width="1.3" stroke-linecap="butt"/>
+<rect x="820.00" y="558.25" width="54.00" height="8.10" fill="#e6e2d6" stroke="#1c1c19" stroke-width="1.1"/>
+<rect x="820.00" y="389.50" width="8.10" height="168.75" fill="#c8cfd2" stroke="#1c1c19" stroke-width="0.8"/>
+<text x="824.05" y="604.25" fill="#6a6a63" font-size="8" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start" transform="rotate(-90 824.05 604.25)">窗框 60</text>
+<rect x="828.10" y="553.25" width="45.90" height="7.00" fill="url(#walk)" stroke="#a5822a" stroke-width="1.2"/>
+<rect x="1036.00" y="643.30" width="108.00" height="56.70" fill="#e9e6dc" stroke="#1c1c19" stroke-width="1.3"/>
+<rect x="1036.00" y="638.30" width="108.00" height="5.00" fill="#efe3bd" stroke="#a5822a" stroke-width="0.8"/>
+<rect x="934.75" y="598.75" width="47.25" height="101.25" fill="none" stroke="#256b4f" stroke-width="1.6" stroke-dasharray="7 4"/>
+<rect x="934.75" y="593.75" width="47.25" height="5.00" fill="#cfe4d8" stroke="#256b4f" stroke-width="1"/>
+<text x="988.00" y="594.75" fill="#256b4f" font-size="9.5" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">处方踏板 750</text>
+<text x="958.38" y="613.75" fill="#256b4f" font-size="9" font-family="'JetBrains Mono','Consolas',monospace" text-anchor="middle">350 投影</text>
+<line x1="907.50" y1="574.20" x2="921.50" y2="588.20" stroke="#a8342a" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="907.50" y1="588.20" x2="921.50" y2="574.20" stroke="#a8342a" stroke-width="1.8" stroke-linecap="butt"/>
+<line x1="874.00" y1="554.25" x2="905.50" y2="581.20" stroke="#a8342a" stroke-width="1.2" stroke-dasharray="5 3" stroke-linecap="butt"/>
+<text x="922.50" y="573.20" fill="#a8342a" font-size="9.5" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">1200 缺口 · 上跳限 600</text>
+<line x1="874.00" y1="726.00" x2="934.75" y2="726.00" stroke="#256b4f" stroke-width="0.8" stroke-linecap="butt"/><line x1="869.50" y1="730.50" x2="878.50" y2="721.50" stroke="#256b4f" stroke-width="0.9" stroke-linecap="butt"/><line x1="930.25" y1="730.50" x2="939.25" y2="721.50" stroke="#256b4f" stroke-width="0.9" stroke-linecap="butt"/><text x="904.38" y="721.00" fill="#256b4f" font-size="10" font-family="'JetBrains Mono','Consolas',monospace" text-anchor="middle">450</text>
+<line x1="982.00" y1="726.00" x2="1036.00" y2="726.00" stroke="#256b4f" stroke-width="0.8" stroke-linecap="butt"/><line x1="977.50" y1="730.50" x2="986.50" y2="721.50" stroke="#256b4f" stroke-width="0.9" stroke-linecap="butt"/><line x1="1031.50" y1="730.50" x2="1040.50" y2="721.50" stroke="#256b4f" stroke-width="0.9" stroke-linecap="butt"/><text x="1009.00" y="721.00" fill="#256b4f" font-size="10" font-family="'JetBrains Mono','Consolas',monospace" text-anchor="middle">400</text>
+<line x1="874.00" y1="750.00" x2="1036.00" y2="750.00" stroke="#6a6a63" stroke-width="0.8" stroke-linecap="butt"/><line x1="869.50" y1="754.50" x2="878.50" y2="745.50" stroke="#6a6a63" stroke-width="0.9" stroke-linecap="butt"/><line x1="1031.50" y1="754.50" x2="1040.50" y2="745.50" stroke="#6a6a63" stroke-width="0.9" stroke-linecap="butt"/><text x="955.00" y="745.00" fill="#6a6a63" font-size="10" font-family="'JetBrains Mono','Consolas',monospace" text-anchor="middle">1200</text>
+<line x1="828.10" y1="596.25" x2="874.00" y2="596.25" stroke="#a5822a" stroke-width="0.8" stroke-linecap="butt"/><line x1="823.60" y1="600.75" x2="832.60" y2="591.75" stroke="#a5822a" stroke-width="0.9" stroke-linecap="butt"/><line x1="869.50" y1="600.75" x2="878.50" y2="591.75" stroke="#a5822a" stroke-width="0.9" stroke-linecap="butt"/><text x="851.05" y="591.25" fill="#a5822a" font-size="9" font-family="'JetBrains Mono','Consolas',monospace" text-anchor="middle">340 有效净深</text>
+<line x1="820.00" y1="774.00" x2="874.00" y2="774.00" stroke="#6a6a63" stroke-width="0.8" stroke-linecap="butt"/><line x1="815.50" y1="778.50" x2="824.50" y2="769.50" stroke="#6a6a63" stroke-width="0.9" stroke-linecap="butt"/><line x1="869.50" y1="778.50" x2="878.50" y2="769.50" stroke="#6a6a63" stroke-width="0.9" stroke-linecap="butt"/><text x="847.00" y="769.00" fill="#6a6a63" font-size="9" font-family="'JetBrains Mono','Consolas',monospace" text-anchor="middle">台板 400</text>
+<line x1="1160.00" y1="700.00" x2="1160.00" y2="643.30" stroke="#6a6a63" stroke-width="0.8" stroke-linecap="butt"/><line x1="1155.50" y1="704.50" x2="1164.50" y2="695.50" stroke="#6a6a63" stroke-width="0.9" stroke-linecap="butt"/><line x1="1155.50" y1="647.80" x2="1164.50" y2="638.80" stroke="#6a6a63" stroke-width="0.9" stroke-linecap="butt"/><text x="1154.00" y="671.65" fill="#6a6a63" font-size="10" font-family="'JetBrains Mono','Consolas',monospace" text-anchor="middle" transform="rotate(-90 1154.00 671.65)">420</text>
+<line x1="920.75" y1="700.00" x2="920.75" y2="598.75" stroke="#256b4f" stroke-width="0.8" stroke-linecap="butt"/><line x1="916.25" y1="704.50" x2="925.25" y2="695.50" stroke="#256b4f" stroke-width="0.9" stroke-linecap="butt"/><line x1="916.25" y1="603.25" x2="925.25" y2="594.25" stroke="#256b4f" stroke-width="0.9" stroke-linecap="butt"/><text x="914.75" y="649.38" fill="#256b4f" font-size="10" font-family="'JetBrains Mono','Consolas',monospace" text-anchor="middle" transform="rotate(-90 914.75 649.38)">750</text>
+<line x1="890.00" y1="700.00" x2="890.00" y2="558.25" stroke="#6a6a63" stroke-width="0.8" stroke-linecap="butt"/><line x1="885.50" y1="704.50" x2="894.50" y2="695.50" stroke="#6a6a63" stroke-width="0.9" stroke-linecap="butt"/><line x1="885.50" y1="562.75" x2="894.50" y2="553.75" stroke="#6a6a63" stroke-width="0.9" stroke-linecap="butt"/><text x="884.00" y="629.13" fill="#6a6a63" font-size="10" font-family="'JetBrains Mono','Consolas',monospace" text-anchor="middle" transform="rotate(-90 884.00 629.13)">1050</text>
+<line x1="1264.00" y1="700.00" x2="1264.00" y2="322.00" stroke="#6a6a63" stroke-width="0.8" stroke-linecap="butt"/><line x1="1259.50" y1="704.50" x2="1268.50" y2="695.50" stroke="#6a6a63" stroke-width="0.9" stroke-linecap="butt"/><line x1="1259.50" y1="326.50" x2="1268.50" y2="317.50" stroke="#6a6a63" stroke-width="0.9" stroke-linecap="butt"/><text x="1258.00" y="511.00" fill="#6a6a63" font-size="10" font-family="'JetBrains Mono','Consolas',monospace" text-anchor="middle" transform="rotate(-90 1258.00 511.00)">2800</text>
+<line x1="775.00" y1="710.00" x2="1272.00" y2="710.00" stroke="#2f2f2b" stroke-width="2" stroke-linecap="butt"/>
+<rect x="1168.00" y="124.00" width="232.00" height="396.00" fill="#fff" stroke="#ddd9cc" stroke-width="1"/>
+<text x="1180.00" y="150.00" fill="#1c1c19" font-size="11" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start" font-weight="700">读图要点</text>
+<text x="1180.00" y="182.30" fill="#a5822a" font-size="10" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">· 黄色斜纹 = 有效落脚面</text>
+<text x="1180.00" y="207.80" fill="#6a6a63" font-size="9" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">  窗台台板 400 扣掉窗框 60 只剩 340</text>
+<text x="1180.00" y="241.80" fill="#6a6a63" font-size="10" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">· 立面只切到窗台和柜的并排关系</text>
+<text x="1180.00" y="267.30" fill="#6a6a63" font-size="10" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">  剖面只切到窗台与沙发的 1200 缺口</text>
+<text x="1180.00" y="292.80" fill="#6a6a63" font-size="9" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">  两者不在同一平面，所以分成两张视图</text>
+<text x="1180.00" y="330.20" fill="#a8342a" font-size="10" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">· 柜顶 1650 被连带判死的机制</text>
+<text x="1180.00" y="355.70" fill="#6a6a63" font-size="9" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">  窗台 ↔ 柜 高差 600、间隙 0 → 双向通</text>
+<text x="1180.00" y="381.20" fill="#6a6a63" font-size="9" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">  地面 ↔ 柜 1650 > 900 → 上不去</text>
+<text x="1180.00" y="406.70" fill="#6a6a63" font-size="9" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">  柜只能经窗台到达，窗台不通则柜也不通</text>
+<text x="1180.00" y="444.10" fill="#256b4f" font-size="10" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">· 处方踏板 750 的跳距校验</text>
+<text x="1180.00" y="469.60" fill="#6a6a63" font-size="9" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">  沙发→踏板 Δy 330 / 间隙 400 ✓</text>
+<text x="1180.00" y="495.10" fill="#6a6a63" font-size="9" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">  踏板→窗台 Δy 300 / 间隙 450 ✓</text>
+<text x="1180.00" y="520.60" fill="#6a6a63" font-size="9" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">  地面→踏板 750 ≤ 900 ✓（可直接上）</text>
+<text x="1180.00" y="546.10" fill="#6a6a63" font-size="9" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">  → 处方不依赖沙发，踏板本身够得着</text>
+<text x="1180.00" y="583.50" fill="#1c1c19" font-size="10" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start" font-weight="700">· 结论：垂直领地 12.6 / 25</text>
+<text x="1180.00" y="609.00" fill="#6a6a63" font-size="9" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">  R 0.5208 · Cov 0.1670 · 19.61−7=12.6</text>
+<rect x="1180.00" y="784.00" width="216.00" height="62.00" fill="#fff" stroke="#1c1c19" stroke-width="1"/>
+<text x="1190.00" y="802.00" fill="#1c1c19" font-size="10" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start" font-weight="700">Whisker 25 · 病例 A 窗墙</text>
+<text x="1190.00" y="818.00" fill="#6a6a63" font-size="9" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">单位 mm ｜ 原点=房间西南地面角</text>
+<text x="1190.00" y="834.00" fill="#6a6a63" font-size="9" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">v1.0 ｜ 2026-11-26 ｜ 几何：本图为准</text>
+<text x="170.00" y="46.00" fill="#1c1c19" font-size="19" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start" font-weight="700">病例 A · 高窗台孤岛 — 窗墙立面与剖面</text>
+<text x="170.00" y="68.00" fill="#6a6a63" font-size="11" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">现状一处理断链，上游空间被连带判死。处方是一条 350 宽的踏板。</text>
+</svg>

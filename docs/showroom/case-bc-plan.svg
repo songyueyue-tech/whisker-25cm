@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="830" viewBox="0 0 1240 830">
+<rect width="1240" height="830" fill="#faf9f4"/>
+<defs>
+  <pattern id="hatch" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="0" y2="6" stroke="#2f2f2b" stroke-width="1.1"/>
+  </pattern>
+  <pattern id="walk" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="0" y2="7" stroke="#a5822a" stroke-width="0.9" opacity="0.55"/>
+  </pattern>
+  <pattern id="ghost" width="5" height="5" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="0" y2="5" stroke="#b9b9b1" stroke-width="0.8"/>
+  </pattern>
+  <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M0,0 L10,5 L0,10 z" fill="#256b4f"/>
+  </marker>
+  <marker id="arR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M0,0 L10,5 L0,10 z" fill="#a8342a"/>
+  </marker>
+</defs>
+<text x="150.00" y="46.00" fill="#1c1c19" font-size="19" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start" font-weight="700">病例 B / C · 32㎡ 一居室 — 平面（同一套几何，共用）</text>
+<text x="150.00" y="68.00" fill="#6a6a63" font-size="11" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">B 只讲资源分离，C 加标「仅 C」的三件讲全局。原点 = 房间西南角地面点，x 向东，z 向北。</text>
+<polygon points="150,700 713.1999999999999,700 713.1999999999999,471.20000000000005 502,471.20000000000005 502,409.6 150,409.6" fill="#f4f1e7" stroke="none"/>
+<polygon points="150,409.6 361.2,409.6 361.2,260 150,260" fill="#f0eee4" stroke="none"/>
+<polygon points="361.2,409.6 502,409.6 502,260 361.2,260" fill="#eaeeef" stroke="none"/>
+<polygon points="502,471.20000000000005 713.1999999999999,471.20000000000005 713.1999999999999,260 502,260" fill="#f4f1e7" stroke="none"/>
+<polygon points="150,700 713.1999999999999,700 713.1999999999999,471.20000000000005 502,471.20000000000005 502,409.6 150,409.6" fill="none" stroke="#c9c5b6" stroke-width="0.8" stroke-dasharray="6 4"/>
+<polygon points="150,409.6 361.2,409.6 361.2,260 150,260" fill="none" stroke="#c9c5b6" stroke-width="0.8" stroke-dasharray="6 4"/>
+<polygon points="361.2,409.6 502,409.6 502,260 361.2,260" fill="none" stroke="#c9c5b6" stroke-width="0.8" stroke-dasharray="6 4"/>
+<polygon points="502,471.20000000000005 713.1999999999999,471.20000000000005 713.1999999999999,260 502,260" fill="none" stroke="#c9c5b6" stroke-width="0.8" stroke-dasharray="6 4"/>
+<rect x="132.40" y="242.40" width="598.40" height="17.60" fill="url(#hatch)" stroke="#2f2f2b" stroke-width="1"/>
+<rect x="132.40" y="260.00" width="17.60" height="440.00" fill="url(#hatch)" stroke="#2f2f2b" stroke-width="1"/>
+<rect x="713.20" y="260.00" width="17.60" height="440.00" fill="url(#hatch)" stroke="#2f2f2b" stroke-width="1"/>
+<rect x="132.40" y="700.00" width="598.40" height="17.60" fill="url(#hatch)" stroke="#2f2f2b" stroke-width="1"/>
+<rect x="361.20" y="260.00" width="8.80" height="140.80" fill="#d9d5c8" stroke="#2f2f2b" stroke-width="0.9"/>
+<rect x="502.00" y="260.00" width="8.80" height="149.60" fill="#d9d5c8" stroke="#2f2f2b" stroke-width="0.9"/>
+<rect x="361.20" y="400.80" width="8.80" height="8.80" fill="#d9d5c8" stroke="#2f2f2b" stroke-width="0.9"/>
+<rect x="466.80" y="400.80" width="35.20" height="8.80" fill="#d9d5c8" stroke="#2f2f2b" stroke-width="0.9"/>
+<rect x="625.20" y="682.40" width="79.20" height="17.60" fill="#faf9f4" stroke="none" stroke-width="1.2"/>
+<rect x="405.20" y="392.00" width="61.60" height="17.60" fill="#faf9f4" stroke="none" stroke-width="1.2"/>
+<rect x="202.80" y="682.40" width="105.60" height="17.60" fill="#faf9f4" stroke="none" stroke-width="1.2"/>
+<line x1="202.80" y1="700.00" x2="308.40" y2="700.00" stroke="#4a7a86" stroke-width="1.6" stroke-linecap="butt"/>
+<line x1="202.80" y1="682.40" x2="308.40" y2="682.40" stroke="#4a7a86" stroke-width="1.6" stroke-linecap="butt"/>
+<path d="M 625.2 700 A 79.19999999999999 79.19999999999999 0 0 0 704.4 779.2" fill="none" stroke="#6a6a63" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="625.20" y1="700.00" x2="704.40" y2="779.20" stroke="#1c1c19" stroke-width="1.1" stroke-linecap="butt"/>
+<text x="664.80" y="712.00" fill="#6a6a63" font-size="8.5" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="middle">入户门 900 · 常开</text>
+<path d="M 405.2 409.6 A 61.599999999999994 61.599999999999994 0 0 0 466.79999999999995 471.20000000000005" fill="none" stroke="#6a6a63" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="405.20" y1="409.60" x2="466.80" y2="471.20" stroke="#1c1c19" stroke-width="1.1" stroke-linecap="butt"/>
+<text x="436.00" y="421.60" fill="#6a6a63" font-size="8.5" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="middle">卫生间门 700 · 常开</text>
+<rect x="537.20" y="277.60" width="176.00" height="132.00" fill="#efe3bd" stroke="#1c1c19" stroke-width="1.3"/>
+<text x="625.20" y="340.60" fill="#1c1c19" font-size="8.5" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="middle">床</text>
+<text x="625.20" y="352.60" fill="#a5822a" font-size="8.5" font-family="'JetBrains Mono','Consolas',monospace" text-anchor="middle">500</text>
+<rect x="343.60" y="471.20" width="140.80" height="70.40" fill="#efe3bd" stroke="#1c1c19" stroke-width="1.3"/>
+<text x="414.00" y="503.40" fill="#1c1c19" font-size="8.5" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="middle">沙发</text>
+<text x="414.00" y="515.40" fill="#a5822a" font-size="8.5" font-family="'JetBrains Mono','Consolas',monospace" text-anchor="middle">420</text>
+<rect x="361.20" y="576.80" width="88.00" height="44.00" fill="#efe3bd" stroke="#1c1c19" stroke-width="1.3"/>
+<text x="405.20" y="595.80" fill="#1c1c19" font-size="8.5" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="middle">茶几</text>
+<text x="405.20" y="607.80" fill="#a5822a" font-size="8.5" font-family="'JetBrains Mono','Consolas',monospace" text-anchor="middle">420</text>
+<rect x="202.80" y="612.00" width="105.60" height="52.80" fill="#efe3bd" stroke="#1c1c19" stroke-width="1.3"/>
+<text x="255.60" y="635.40" fill="#1c1c19" font-size="8.5" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="middle">书桌</text>
+<text x="255.60" y="647.40" fill="#a5822a" font-size="8.5" font-family="'JetBrains Mono','Consolas',monospace" text-anchor="middle">750</text>
+<rect x="264.40" y="409.60" width="70.40" height="70.40" fill="#efe3bd" stroke="#1c1c19" stroke-width="1.3"/>
+<text x="299.60" y="441.80" fill="#1c1c19" font-size="8.5" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="middle">餐桌</text>
+<text x="299.60" y="453.80" fill="#a5822a" font-size="8.5" font-family="'JetBrains Mono','Consolas',monospace" text-anchor="middle">750</text>
+<rect x="343.60" y="664.80" width="158.40" height="35.20" fill="#efe3bd" stroke="#1c1c19" stroke-width="1.3"/>
+<text x="422.80" y="679.40" fill="#1c1c19" font-size="8.5" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="middle">电视柜</text>
+<text x="422.80" y="691.40" fill="#a5822a" font-size="8.5" font-family="'JetBrains Mono','Consolas',monospace" text-anchor="middle">450</text>
+<rect x="625.20" y="431.60" width="70.40" height="39.60" fill="#efe3bd" stroke="#1c1c19" stroke-width="1.3"/>
+<text x="660.40" y="448.40" fill="#1c1c19" font-size="8.5" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="middle">五斗柜</text>
+<text x="660.40" y="460.40" fill="#a5822a" font-size="8.5" font-family="'JetBrains Mono','Consolas',monospace" text-anchor="middle">900</text>
+<rect x="150.00" y="260.00" width="211.20" height="52.80" fill="#efe3bd" stroke="#1c1c19" stroke-width="1.3"/>
+<text x="255.60" y="283.40" fill="#1c1c19" font-size="8.5" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="middle">厨房台面</text>
+<text x="255.60" y="295.40" fill="#a5822a" font-size="8.5" font-family="'JetBrains Mono','Consolas',monospace" text-anchor="middle">880</text>
+<rect x="150.00" y="664.80" width="35.20" height="35.20" fill="#efe3bd" stroke="#1c1c19" stroke-width="1.3"/>
+<text x="167.60" y="679.40" fill="#1c1c19" font-size="8.5" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="middle">猫爬架顶</text>
+<text x="167.60" y="691.40" fill="#a5822a" font-size="8.5" font-family="'JetBrains Mono','Consolas',monospace" text-anchor="middle">1500</text>
+<rect x="431.60" y="268.80" width="52.80" height="52.80" fill="#efe3bd" stroke="#1c1c19" stroke-width="1.3"/>
+<text x="458.00" y="292.20" fill="#1c1c19" font-size="8.5" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="middle">洗衣机</text>
+<text x="458.00" y="304.20" fill="#a5822a" font-size="8.5" font-family="'JetBrains Mono','Consolas',monospace" text-anchor="middle">850</text>
+<rect x="299.60" y="312.80" width="61.60" height="61.60" fill="url(#ghost)" stroke="#b9b9b1" stroke-width="1.1" stroke-dasharray="6 4"/>
+<text x="330.40" y="340.60" fill="#6a6a63" font-size="8.5" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="middle">冰箱顶</text>
+<text x="330.40" y="352.60" fill="#b9b9b1" font-size="8.5" font-family="'JetBrains Mono','Consolas',monospace" text-anchor="middle">1800</text>
+<rect x="510.80" y="418.40" width="105.60" height="52.80" fill="url(#ghost)" stroke="#b9b9b1" stroke-width="1.1" stroke-dasharray="6 4"/>
+<text x="563.60" y="441.80" fill="#6a6a63" font-size="8.5" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="middle">衣柜顶</text>
+<text x="563.60" y="453.80" fill="#b9b9b1" font-size="8.5" font-family="'JetBrains Mono','Consolas',monospace" text-anchor="middle">2200</text>
+<rect x="713.20" y="277.60" width="52.80" height="132.00" fill="url(#ghost)" stroke="#b9b9b1" stroke-width="1.1" stroke-dasharray="6 4"/>
+<text x="739.60" y="340.60" fill="#6a6a63" font-size="8.5" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="middle">飘窗台</text>
+<text x="739.60" y="352.60" fill="#b9b9b1" font-size="8.5" font-family="'JetBrains Mono','Consolas',monospace" text-anchor="middle">450</text>
+<rect x="150.00" y="664.80" width="35.20" height="35.20" fill="none" stroke="#8a6d2a" stroke-width="0.8" stroke-dasharray="3 2"/>
+<rect x="150.35" y="665.15" width="34.50" height="34.50" fill="none" stroke="#8a6d2a" stroke-width="0.8" stroke-dasharray="3 2"/>
+<rect x="150.70" y="665.50" width="33.79" height="33.79" fill="none" stroke="#8a6d2a" stroke-width="0.8" stroke-dasharray="3 2"/>
+<rect x="151.06" y="665.86" width="33.09" height="33.09" fill="none" stroke="#8a6d2a" stroke-width="0.8" stroke-dasharray="3 2"/>
+<line x1="167.60" y1="664.80" x2="167.60" y2="497.60" stroke="#8a6d2a" stroke-width="0.8" stroke-linecap="butt"/>
+<line x1="167.60" y1="497.60" x2="189.60" y2="497.60" stroke="#8a6d2a" stroke-width="0.8" stroke-linecap="butt"/>
+<text x="191.36" y="500.60" fill="#8a6d2a" font-size="8.5" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">爬架 4 层 400×400</text>
+<circle cx="493.2" cy="440.40000000000003" r="7.92" fill="#fff" stroke="#a8342a" stroke-width="1.4"/>
+<text x="493.20" y="443.40" fill="#a8342a" font-size="8" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="middle">食</text>
+<text x="505.12" y="443.40" fill="#a8342a" font-size="9" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">食盆</text>
+<circle cx="475.59999999999997" cy="440.40000000000003" r="7.92" fill="#fff" stroke="#a8342a" stroke-width="1.4"/>
+<text x="475.60" y="443.40" fill="#a8342a" font-size="8" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="middle">水</text>
+<text x="487.52" y="443.40" fill="#a8342a" font-size="9" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">水碗</text>
+<circle cx="387.6" cy="440.40000000000003" r="22" fill="#fff" stroke="#a8342a" stroke-width="1.4"/>
+<text x="387.60" y="443.40" fill="#a8342a" font-size="8" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="middle">砂</text>
+<text x="413.60" y="443.40" fill="#a8342a" font-size="9" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">砂盆</text>
+<circle cx="326" cy="506.4" r="7.92" fill="#fff" stroke="#a8342a" stroke-width="1.4"/>
+<text x="326.00" y="509.40" fill="#a8342a" font-size="8" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="middle">猫</text>
+<text x="337.92" y="509.40" fill="#a8342a" font-size="9" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">猫窝</text>
+<line x1="387.60" y1="414.40" x2="493.20" y2="414.40" stroke="#a8342a" stroke-width="0.9" stroke-dasharray="5 3" stroke-linecap="butt"/>
+<text x="440.40" y="408.40" fill="#a8342a" font-size="9.5" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="middle">食砂 1200 &lt; 1500</text>
+<line x1="493.20" y1="460.40" x2="475.60" y2="460.40" stroke="#a8342a" stroke-width="0.9" stroke-dasharray="5 3" stroke-linecap="butt"/>
+<text x="484.40" y="474.40" fill="#a8342a" font-size="9" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="middle">食水 200 &lt; 1000</text>
+<path d="M 669.1999999999999 638.4 L 537.2 585.6 L 361.2 554.8 L 255.6 532.8 L 238 400.8 L 229.2 321.6" fill="none" stroke="#3c5f7a" stroke-width="2" stroke-dasharray="9 5" opacity="0.85"/>
+<text x="237.20" y="315.60" fill="#3c5f7a" font-size="9" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">玄关→厨房 6/h</text>
+<path d="M 537.2 585.6 L 497.59999999999997 471.20000000000005 L 458 409.6" fill="none" stroke="#3c5f7a" stroke-width="2" stroke-dasharray="9 5" opacity="0.85"/>
+<text x="466.00" y="403.60" fill="#3c5f7a" font-size="9" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">起居→卫生间 3/h</text>
+<circle cx="392" cy="304" r="22" fill="none" stroke="#256b4f" stroke-width="1.5" stroke-dasharray="5 3"/>
+<path d="M 387.6 440.40000000000003 Q 429.79999999999995 372.20000000000005 392 304" fill="none" stroke="#256b4f" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#ar)"/>
+<text x="400.00" y="318.00" fill="#256b4f" font-size="9" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">Step 1 → 砂盆</text>
+<circle cx="581.2" cy="506.4" r="7.92" fill="none" stroke="#256b4f" stroke-width="1.5" stroke-dasharray="5 3"/>
+<path d="M 475.59999999999997 440.40000000000003 Q 568.4 473.4 581.2 506.4" fill="none" stroke="#256b4f" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#ar)"/>
+<text x="589.20" y="520.40" fill="#256b4f" font-size="9" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">Step 2 → 水碗</text>
+<circle cx="458" cy="295.20000000000005" r="9" fill="none" stroke="#6b5687" stroke-width="1.2" stroke-dasharray="2 2"/>
+<text x="458.00" y="282.20" fill="#6b5687" font-size="9" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="middle">洗衣机 噪</text>
+<circle cx="255.6" cy="286.40000000000003" r="9" fill="none" stroke="#6b5687" stroke-width="1.2" stroke-dasharray="2 2"/>
+<text x="255.60" y="273.40" fill="#6b5687" font-size="9" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="middle">油烟机 噪</text>
+<line x1="150.00" y1="736.00" x2="502.00" y2="736.00" stroke="#6a6a63" stroke-width="0.8" stroke-linecap="butt"/><line x1="145.50" y1="740.50" x2="154.50" y2="731.50" stroke="#6a6a63" stroke-width="0.9" stroke-linecap="butt"/><line x1="497.50" y1="740.50" x2="506.50" y2="731.50" stroke="#6a6a63" stroke-width="0.9" stroke-linecap="butt"/><text x="326.00" y="731.00" fill="#6a6a63" font-size="10" font-family="'JetBrains Mono','Consolas',monospace" text-anchor="middle">4000</text>
+<line x1="502.00" y1="736.00" x2="730.80" y2="736.00" stroke="#6a6a63" stroke-width="0.8" stroke-linecap="butt"/><line x1="497.50" y1="740.50" x2="506.50" y2="731.50" stroke="#6a6a63" stroke-width="0.9" stroke-linecap="butt"/><line x1="726.30" y1="740.50" x2="735.30" y2="731.50" stroke="#6a6a63" stroke-width="0.9" stroke-linecap="butt"/><text x="616.40" y="731.00" fill="#6a6a63" font-size="10" font-family="'JetBrains Mono','Consolas',monospace" text-anchor="middle">2400</text>
+<line x1="150.00" y1="760.00" x2="713.20" y2="760.00" stroke="#6a6a63" stroke-width="0.8" stroke-linecap="butt"/><line x1="145.50" y1="764.50" x2="154.50" y2="755.50" stroke="#6a6a63" stroke-width="0.9" stroke-linecap="butt"/><line x1="708.70" y1="764.50" x2="717.70" y2="755.50" stroke="#6a6a63" stroke-width="0.9" stroke-linecap="butt"/><text x="431.60" y="755.00" fill="#6a6a63" font-size="10" font-family="'JetBrains Mono','Consolas',monospace" text-anchor="middle">6400</text>
+<line x1="126.00" y1="700.00" x2="126.00" y2="471.20" stroke="#6a6a63" stroke-width="0.8" stroke-linecap="butt"/><line x1="121.50" y1="704.50" x2="130.50" y2="695.50" stroke="#6a6a63" stroke-width="0.9" stroke-linecap="butt"/><line x1="121.50" y1="475.70" x2="130.50" y2="466.70" stroke="#6a6a63" stroke-width="0.9" stroke-linecap="butt"/><text x="120.00" y="585.60" fill="#6a6a63" font-size="10" font-family="'JetBrains Mono','Consolas',monospace" text-anchor="middle" transform="rotate(-90 120.00 585.60)">2600</text>
+<line x1="126.00" y1="471.20" x2="126.00" y2="409.60" stroke="#6a6a63" stroke-width="0.8" stroke-linecap="butt"/><line x1="121.50" y1="475.70" x2="130.50" y2="466.70" stroke="#6a6a63" stroke-width="0.9" stroke-linecap="butt"/><line x1="121.50" y1="414.10" x2="130.50" y2="405.10" stroke="#6a6a63" stroke-width="0.9" stroke-linecap="butt"/><text x="120.00" y="440.40" fill="#6a6a63" font-size="10" font-family="'JetBrains Mono','Consolas',monospace" text-anchor="middle" transform="rotate(-90 120.00 440.40)">700</text>
+<line x1="126.00" y1="409.60" x2="126.00" y2="260.00" stroke="#6a6a63" stroke-width="0.8" stroke-linecap="butt"/><line x1="121.50" y1="414.10" x2="130.50" y2="405.10" stroke="#6a6a63" stroke-width="0.9" stroke-linecap="butt"/><line x1="121.50" y1="264.50" x2="130.50" y2="255.50" stroke="#6a6a63" stroke-width="0.9" stroke-linecap="butt"/><text x="120.00" y="334.80" fill="#6a6a63" font-size="10" font-family="'JetBrains Mono','Consolas',monospace" text-anchor="middle" transform="rotate(-90 120.00 334.80)">1700</text>
+<line x1="102.00" y1="700.00" x2="102.00" y2="260.00" stroke="#6a6a63" stroke-width="0.8" stroke-linecap="butt"/><line x1="97.50" y1="704.50" x2="106.50" y2="695.50" stroke="#6a6a63" stroke-width="0.9" stroke-linecap="butt"/><line x1="97.50" y1="264.50" x2="106.50" y2="255.50" stroke="#6a6a63" stroke-width="0.9" stroke-linecap="butt"/><text x="96.00" y="480.00" fill="#6a6a63" font-size="10" font-family="'JetBrains Mono','Consolas',monospace" text-anchor="middle" transform="rotate(-90 96.00 480.00)">5000</text>
+<text x="165.84" y="431.60" fill="#8a8672" font-size="10" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">起居 19.44㎡</text>
+<text x="163.20" y="326.00" fill="#8a8672" font-size="10" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">厨房 4.08㎡</text>
+<text x="370.00" y="396.40" fill="#8a8672" font-size="10" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">卫生间 2.72㎡ · 无窗</text>
+<text x="515.20" y="268.80" fill="#8a8672" font-size="10" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">卧室区 5.76㎡</text>
+<g><path d="M 700 776 L 706 798 L 700 793 L 694 798 z" fill="#1c1c19"/><text x="700.00" y="770.00" fill="#1c1c19" font-size="10" font-family="'JetBrains Mono','Consolas',monospace" text-anchor="middle">N</text></g>
+<line x1="170.00" y1="790.00" x2="258.00" y2="790.00" stroke="#1c1c19" stroke-width="1.2" stroke-linecap="butt"/>
+<line x1="170.00" y1="786.00" x2="170.00" y2="794.00" stroke="#1c1c19" stroke-width="1.2" stroke-linecap="butt"/>
+<line x1="258.00" y1="786.00" x2="258.00" y2="794.00" stroke="#1c1c19" stroke-width="1.2" stroke-linecap="butt"/>
+<text x="214.00" y="806.00" fill="#1c1c19" font-size="9" font-family="'JetBrains Mono','Consolas',monospace" text-anchor="middle">1000 mm</text>
+<rect x="750.00" y="114.00" width="466.00" height="580.00" fill="#fff" stroke="#ddd9cc" stroke-width="1"/>
+<text x="762.00" y="140.00" fill="#1c1c19" font-size="11" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start" font-weight="700">读图要点</text>
+<text x="762.00" y="171.35" fill="#6a6a63" font-size="10" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">· 实线矩形 = 实体外轮廓；黄色斜纹 = 有效落脚面</text>
+<text x="762.00" y="196.10" fill="#6a6a63" font-size="10" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">· 虚线 + 灰斜纹 = 仅病例 C 才有的三件</text>
+<text x="762.00" y="225.80" fill="#6a6a63" font-size="9" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">  B 有 10 项（含洗衣机），C 再加 3 项</text>
+<text x="762.00" y="258.80" fill="#6a6a63" font-size="10" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">· 猫爬架是同一 footprint 的四层</text>
+<text x="762.00" y="283.55" fill="#6a6a63" font-size="9" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">  400 / 750 / 1100 / 1500，层间 350 ≤ 900、间隙 0</text>
+<text x="762.00" y="308.30" fill="#6a6a63" font-size="9" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">  → 视为连通。这是「攀爬」的建模约定，不是跳跃</text>
+<text x="762.00" y="341.30" fill="#a8342a" font-size="10" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">· 衣柜顶 2200 为什么判不可达</text>
+<text x="762.00" y="366.05" fill="#6a6a63" font-size="9" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">  距爬架顶（200,200）水平约 3900 ≫ 间隙限 600</text>
+<text x="762.00" y="390.80" fill="#6a6a63" font-size="9" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">  2200 > 900 且无中间踏板 → 到不了</text>
+<text x="762.00" y="415.55" fill="#6a6a63" font-size="9" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">  → 触发「y>1200 且不可达」−4</text>
+<text x="762.00" y="440.30" fill="#6a6a63" font-size="10" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">· 冰箱顶 1800 是卡边案例（差 20mm）</text>
+<text x="762.00" y="465.05" fill="#6a6a63" font-size="9" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">  台面 880 + 上跳 900 = 1780 &lt; 1800，差 20 上不去</text>
+<text x="762.00" y="503.00" fill="#256b4f" font-size="10" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">· 改造是两步，不是一步</text>
+<text x="762.00" y="527.75" fill="#6a6a63" font-size="9" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">  Step 1 砂盆→卫生间(2750,4500)：食砂 1930 ✓</text>
+<text x="762.00" y="552.50" fill="#a8342a" font-size="9" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">  但食水仍 200 → 资源分离 7 → 17，不是 20</text>
+<text x="762.00" y="577.25" fill="#6a6a63" font-size="9" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">  Step 2 水碗→(4900,2200)：食水 1250 ✓</text>
+<text x="762.00" y="602.00" fill="#256b4f" font-size="9" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">  → 7 → 17 → 20。A01 审计这条抓对了</text>
+<text x="762.00" y="638.30" fill="#6a6a63" font-size="10" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">· 两个门都标了「常开」</text>
+<text x="762.00" y="663.05" fill="#6a6a63" font-size="9" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">  若卫生间门常闭，Step 1 整体失效——</text>
+<text x="762.00" y="687.80" fill="#6a6a63" font-size="9" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">  这是处方有效性的前提，不是评分项</text>
+<rect x="762.00" y="702.00" width="454.00" height="62.00" fill="#fff" stroke="#1c1c19" stroke-width="1"/>
+<text x="772.00" y="720.00" fill="#1c1c19" font-size="10" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start" font-weight="700">Whisker 25 · 病例 B/C 平面</text>
+<text x="772.00" y="736.00" fill="#6a6a63" font-size="9" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">单位 mm ｜ 原点=西南地面角 ｜ 外墙 200 厚（示意）</text>
+<text x="772.00" y="752.00" fill="#6a6a63" font-size="9" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="start">v1.0 ｜ 2026-11-26 ｜ 与 case-a 同一数据源</text>
+</svg>

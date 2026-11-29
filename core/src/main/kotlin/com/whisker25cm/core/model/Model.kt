@@ -120,7 +120,8 @@ data class RoomModel(
     /** 窗洞，见 §9.6。只用于安全警告 */
     val windows: List<WindowOpening> = emptyList(),
     /** 柜门，类型见 §9.4。第三问的输入 */
-    val cabinetDoors: List<CabinetDoor> = emptyList()
+    val cabinetDoors: List<CabinetDoor> = emptyList(),
+    val flowsChecked: Boolean = false
 )
 
 data class Refuge(

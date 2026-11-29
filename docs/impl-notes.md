@@ -173,3 +173,110 @@ Execution failed for task ':core:test'.
 BUILD FAILED in 2s
 3 actionable tasks: 3 executed
 ```
+
+## P02-M2 收尾与 P03 起步
+
+### 1. A 段改动
+
+- T-15 例 1 使用原坐标，断言现在为 `assertEquals(4.0, r.score.unwrap(), 1e-6, ...)`。例 6 使用 `result(1550.0)` 并断言 10.0。两例还分别核对连续区间数量和累计无退路长度。
+- 人流状态在 `RoomModel` 末尾追加 `val flowsChecked: Boolean = false`，兼容已有位置参数。缺数据时进入 `if (model.humanFlows.isEmpty() && !model.flowsChecked)` 并返回 null/E4。
+- 区间在出界或离开热区时执行 `flushRun(a); continue`，找到退路时执行 `flushRun(a)`；无退路时执行 `exposedLen += segment`、记录起点并累加区间长度。路径末尾用 `catPath.lastOrNull()?.let(::flushRun)` 处理空路径。区间文案包含“走过去”。结果的可空字段 `exposedLengthMm` 让报告层可以直接读取长度，其他维度默认 null。
+- 资源点阈值使用 `distanceToPolyline(resource.pos, it.polyline) < params.resourceOnFlowMm`。新字段追加在 JumpParams 末尾，默认 300 mm。
+
+### 2. 测试总数与文件树
+
+上轮 82 项中 81 项通过；此次先验收 core，JUnit XML 为 83 项通过，失败、错误、跳过均为 0。原坐标的热区十段中四段可达，3200/4000=0.8，得 4.00；无退路的两个区间合计 1200 mm。新例十段均可达，得 10.00。与审查复算一致。
+
+```text
+core/src/main/kotlin/com/whisker25cm/core/
+  model/{Model,Params}.kt
+  metrics/{Conflict,DimensionResult}.kt
+core/src/test/kotlin/com/whisker25cm/core/ConflictTest.kt
+app/src/main/java/com/whisker25cm/app/WhiskerApplication.kt
+docs/impl-notes.md
+```
+
+### 3. B 段 SDK 核查与构建产物
+
+A 全绿后先只读查看 Gradle 缓存。com.pico.spatial.ui:foundation:6.2.8 缓存中只有 AAR 和 POM；采用 Android Studio JBR 的 javap 检查 AAR 对应 classes.jar 的 Placement、Placement$Companion 和 WindowContainerKt，并追踪平台层 SUISpatialContainerManager.registerDefaultWindowContainer。
+
+1. Kotlin 工厂名称为 none、top、bottom、left、right、placement；另有 SDK 内部的默认回调 getter。
+2. none() 返回 SDK 的 None 实例，anchor 为 null，orientation 为 None，offset 为 Dp.Unspecified。用于不指定相对放置。
+3. 当前 WindowContainer 重载接收可省略的 placement 回调，JVM 为可空 Function1<PlacementContext, Placement>，Kotlin 接收者是 PlacementContext，提供回调时结果须为非空 Placement。另一重载接收 ContainerProperties 配置 lambda。
+4. DefaultWindowContainer 将注册委托到 replaceDefaultWindowContainer；注册动作本身不能保证 placement 回调的 containers 列表中始终含有名为 Default 的项。选候选 2，保留 Placement.right(it)，缺省时用 Placement.none()。核查工具的首次尝试发现 PyCharm JBR 没有 javap，改用本机 Android Studio JBR，不涉及应用试编。
+
+产物 `app/build/outputs/apk/debug/app-debug.apk`，29,233,869 字节。已检查 APK 内含 room-before.glb、room-up.glb、room-down.glb。验证范围为编译和打包。
+
+### 4. 原始诊断与验收输出
+
+首次 SDK 定位失败的原文与修复前编译错误另见上一节“第 0 步与范围”。上次修复前的完整 Gradle 失败诊断：
+
+```text
+> Task :app:compileDebugKotlin FAILED
+e: file:///C:/work/whisker-25cm/project/app/src/main/java/com/whisker25cm/app/WhiskerApplication.kt:78:27 Argument type mismatch: actual type is 'com.pico.spatial.ui.foundation.dsl.Placement?', but 'com.pico.spatial.ui.foundation.dsl.Placement' was expected.
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileDebugKotlin'.
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+   > Compilation error. See log for more details
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 12s
+28 actionable tasks: 1 executed, 27 up-to-date
+```
+
+本轮两次验收均成功。Gradle 仍提示 Kotlin 插件在多个子项目加载。core 输出末 30 行（实际不足 30 行）：
+
+```text
+The Kotlin Gradle plugin was loaded multiple times in different subprojects, which is not supported and may break the build.
+This might happen in subprojects that apply the Kotlin plugins with the Gradle 'plugins { ... }' DSL if they specify explicit versions, even if the versions are equal.
+Please add the Kotlin plugin to the common parent project or the root project, then remove the versions in the subprojects.
+If the parent project does not need the plugin, add 'apply false' to the plugin line.
+See: https://docs.gradle.org/current/userguide/plugins.html#sec:subprojects_plugins_dsl
+The Kotlin plugin was loaded in the following projects: ':app', ':core'
+> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:processResources NO-SOURCE
+> Task :core:processTestResources NO-SOURCE
+> Task :core:compileKotlin
+> Task :core:compileJava NO-SOURCE
+> Task :core:classes UP-TO-DATE
+> Task :core:compileTestKotlin
+> Task :core:compileTestJava NO-SOURCE
+> Task :core:testClasses UP-TO-DATE
+> Task :core:test
+
+BUILD SUCCESSFUL in 9s
+3 actionable tasks: 3 executed
+```
+
+assembleDebug 输出末 20 行：
+
+```text
+> Task :app:mergeExtDexDebug UP-TO-DATE
+> Task :app:mergeLibDexDebug UP-TO-DATE
+> Task :app:mergeDebugJniLibFolders UP-TO-DATE
+> Task :app:mergeDebugNativeLibs UP-TO-DATE
+> Task :app:stripDebugDebugSymbols UP-TO-DATE
+> Task :app:validateSigningDebug UP-TO-DATE
+> Task :app:writeDebugAppMetadata UP-TO-DATE
+> Task :app:writeDebugSigningConfigVersions UP-TO-DATE
+> Task :app:compileDebugKotlin
+> Task :app:compileDebugJavaWithJavac NO-SOURCE
+> Task :app:processDebugJavaRes
+> Task :app:dexBuilderDebug
+> Task :app:mergeProjectDexDebug
+> Task :app:mergeDebugJavaResource
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+
+BUILD SUCCESSFUL in 9s
+34 actionable tasks: 7 executed, 27 up-to-date
+```

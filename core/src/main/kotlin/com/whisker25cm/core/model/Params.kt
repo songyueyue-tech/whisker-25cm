@@ -15,7 +15,8 @@ data class JumpParams(
     val minClearanceMm: Double = 250.0,           // 落点最小净空，见 §4.6
     val evidence: Evidence = Evidence.E3_DEFAULT,
     val refugeEscapeMm: Double = 1500.0,
-    val exposedWeight: Double = 2.0
+    val exposedWeight: Double = 2.0,
+    val resourceOnFlowMm: Double = 300.0
 )
 
 val ADULT_PARAMS = JumpParams(900.0, 1800.0, 1500.0, 600.0, 1000.0)

@@ -75,7 +75,7 @@ class WhiskerApplication : Application() {
             form = Form.Volumetric,
             defaultSize = WindowContainerSize(0.94f, 0.56f, 0.72f, LengthUnit.Meters),
             defaultVolumeBasePanelType = VolumeBasePanelType.None,
-            placement = { containers.firstOrNull { it.id == "Default" }?.let { Placement.right(it) } },
+            placement = { containers.firstOrNull { it.id == "Default" }?.let { Placement.right(it) } ?: Placement.none() },
         ) {
             Showroom(selection)
         }

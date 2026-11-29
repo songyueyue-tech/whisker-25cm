@@ -11,9 +11,17 @@ class ConflictTest {
             sightOcclusion=if (enclosed) 0.6 else 0.0))
         return computeConflict(mWithHotPath(wall), straightPath(4000.0), refuges, ADULT_PARAMS)
     }
-    @Test fun nearby() {
+    @Test fun shelterProtectsOnlySegmentsWithinWalkingDistance() {
         val r = result(2200.0)
+        assertEquals(4.0, r.score.unwrap(), 1e-6, r.issues.joinToString { it.text })
+        assertEquals(2, r.issues.size)
+        assertEquals(1200.0, r.exposedLengthMm)
+    }
+    @Test fun nearbyShelterProtectsEveryHotSegment() {
+        val r = result(1550.0)
         assertEquals(10.0, r.score.unwrap(), 1e-6, r.issues.joinToString { it.text })
+        assertTrue(r.issues.isEmpty())
+        assertEquals(0.0, r.exposedLengthMm)
     }
     @Test fun absent() { assertEquals(0.0, result(null).score.unwrap(), 1e-6) }
     @Test fun beyondBudget() { assertEquals(0.0, result(2600.0).score.unwrap(), 1e-6) }
